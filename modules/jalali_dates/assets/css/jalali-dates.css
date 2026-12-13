@@ -1,0 +1,314 @@
+/* Scoped RTL styles for ZabbixJalali module components only.
+ * Never modifies Zabbix's global LTR layout.
+ */
+
+.jalali-ui {
+	direction: rtl;
+	text-align: right;
+	font-family: Vazirmatn, "IRANSans", "Segoe UI", Tahoma, sans-serif;
+	box-sizing: border-box;
+}
+
+.jalali-ui *,
+.jalali-ui *::before,
+.jalali-ui *::after {
+	box-sizing: border-box;
+}
+
+.jalali-settings-card {
+	max-width: 820px;
+	margin: 12px 0;
+	padding: 18px 22px;
+	background: var(--ui-bg-color, #ffffff);
+	border: 1px solid var(--ui-border-color, #dfe4e7);
+	border-radius: 4px;
+}
+
+.jalali-settings-intro {
+	margin: 0 0 16px 0;
+	padding: 10px 14px;
+	background: var(--ui-bg-alt-color, rgba(2, 117, 184, 0.08));
+	border-right: 3px solid var(--ui-primary-color, #0275b8);
+	border-radius: 2px;
+	line-height: 1.7;
+}
+
+.jalali-ui .form-grid {
+	direction: rtl;
+}
+
+.jalali-ui .form-grid > label {
+	text-align: right;
+}
+
+.jalali-ui .form-field > div {
+	margin-top: 4px;
+	font-size: 12px;
+	opacity: 0.85;
+	line-height: 1.6;
+}
+
+.jalali-tz-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.jalali-tz-badge code {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 3px;
+	background: rgba(128, 128, 128, 0.14);
+	font-family: monospace;
+	font-size: 12px;
+}
+
+.jalali-preview-box {
+	display: inline-block;
+	padding: 6px 14px;
+	font-size: 14px;
+	font-weight: 600;
+	border-radius: 3px;
+	border: 1px solid var(--ui-border-color, #ccd5d9);
+	background: rgba(128, 128, 128, 0.08);
+	direction: rtl;
+	unicode-bidi: isolate;
+}
+
+.jalali-settings-actions {
+	margin-top: 18px;
+	padding-top: 12px;
+	border-top: 1px solid var(--ui-border-color, #dfe4e7);
+	display: flex;
+	gap: 10px;
+}
+
+/* Rewritten inline dates in Zabbix tables keep clean bidi isolation */
+.jalali-date-converted {
+	unicode-bidi: isolate;
+	white-space: nowrap;
+}
+
+/* Jalali Date/Time Range Picker */
+.jalali-picker-trigger {
+	margin-left: 6px;
+	margin-right: 6px;
+	font-family: Vazirmatn, "IRANSans", "Segoe UI", Tahoma, sans-serif;
+	cursor: pointer;
+}
+
+.jalali-picker-popover {
+	position: absolute;
+	z-index: 10500;
+	width: 350px;
+	padding: 12px;
+	background: var(--ui-bg-color, #ffffff);
+	color: var(--ui-font-color, #1f2c33);
+	border: 1px solid var(--ui-border-color, #ccd5d9);
+	border-radius: 4px;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.jalali-picker-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 8px;
+	padding-bottom: 6px;
+	border-bottom: 1px solid var(--ui-border-color, #dfe4e7);
+}
+
+.jalali-picker-close {
+	background: transparent;
+	border: none;
+	color: inherit;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0 4px;
+}
+
+.jalali-picker-presets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-bottom: 8px;
+}
+
+.jalali-picker-preset-btn {
+	font-size: 11px;
+	padding: 3px 7px;
+	border: 1px solid var(--ui-border-color, #ccd5d9);
+	background: rgba(128, 128, 128, 0.08);
+	color: inherit;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.jalali-picker-preset-btn:hover {
+	border-color: var(--ui-primary-color, #0275b8);
+}
+
+.jalali-picker-tabs {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.jalali-picker-tab {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 6px 8px;
+	border: 1px solid var(--ui-border-color, #ccd5d9);
+	background: transparent;
+	color: inherit;
+	border-radius: 3px;
+	cursor: pointer;
+	text-align: right;
+}
+
+.jalali-picker-tab small {
+	font-size: 11px;
+	opacity: 0.85;
+	margin-top: 2px;
+}
+
+.jalali-picker-tab.is-active {
+	border-color: var(--ui-primary-color, #0275b8);
+	background: rgba(2, 117, 184, 0.12);
+}
+
+.jalali-picker-nav {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 6px;
+}
+
+.jalali-picker-nav-btn {
+	width: 28px;
+	height: 28px;
+	border: 1px solid var(--ui-border-color, #ccd5d9);
+	background: transparent;
+	color: inherit;
+	border-radius: 3px;
+	cursor: pointer;
+	font-size: 16px;
+}
+
+.jalali-picker-select {
+	flex: 1;
+	height: 28px;
+}
+
+.jalali-picker-year {
+	width: 72px;
+	height: 28px;
+	text-align: center;
+}
+
+.jalali-picker-grid {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 3px;
+	margin-bottom: 8px;
+}
+
+.jalali-picker-weekday {
+	text-align: center;
+	font-size: 11px;
+	font-weight: 600;
+	opacity: 0.75;
+	padding: 3px 0;
+}
+
+.jalali-picker-day {
+	height: 28px;
+	border: 1px solid transparent;
+	background: transparent;
+	color: inherit;
+	border-radius: 3px;
+	cursor: pointer;
+	font-size: 12px;
+}
+
+.jalali-picker-day:hover:not(.is-empty) {
+	background: rgba(2, 117, 184, 0.14);
+}
+
+.jalali-picker-day.is-today {
+	border-color: var(--ui-primary-color, #0275b8);
+	font-weight: 700;
+}
+
+.jalali-picker-day.is-selected {
+	background: var(--ui-primary-color, #0275b8);
+	color: #ffffff;
+	font-weight: 700;
+}
+
+.jalali-picker-time {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 8px;
+	font-size: 12px;
+}
+
+.jalali-picker-time-inputs {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.jalali-picker-time-inputs input {
+	width: 44px;
+	height: 26px;
+	text-align: center;
+}
+
+.jalali-picker-greg {
+	font-size: 11px;
+	padding: 6px 8px;
+	border-radius: 3px;
+	background: rgba(128, 128, 128, 0.1);
+	margin-bottom: 8px;
+	line-height: 1.6;
+}
+
+.jalali-picker-greg code {
+	display: block;
+	font-family: monospace;
+	font-size: 11px;
+	margin-top: 2px;
+}
+
+.jalali-picker-greg.is-error,
+.jalali-picker-error {
+	color: #d64545;
+	font-size: 12px;
+	margin-bottom: 8px;
+}
+
+.jalali-picker-footer {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-start;
+}
+
+.jalali-picker-apply {
+	padding: 5px 14px;
+	background: var(--ui-primary-color, #0275b8);
+	color: #ffffff;
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.jalali-picker-apply:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  php-tests:
+    name: PHP ${{ matrix.php }} (ext-intl)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.2', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl
+      - name: Lint PHP files
+        run: find modules tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Run PHP Jalali conversion & DST tests
+        run: php tests/php/JalaliConverterTest.php
+
+  js-tests:
+    name: Node.js ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['20', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run JavaScript Jalali conversion & DST tests
+        run: node --test tests/js/jalali-calendar.test.mjs tests/js/jalali-picker.test.mjs tests/js/jalali-dom-rewriter.test.mjs

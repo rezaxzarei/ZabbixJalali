@@ -1,0 +1,35 @@
+{
+	"manifest_version": 2.0,
+	"id": "jalali_dates",
+	"type": "module",
+	"name": "Persian (Jalali) Dates",
+	"version": "1.0.0",
+	"namespace": "JalaliDates",
+	"author": "ZabbixJalali",
+	"description": "Displays Persian (Jalali/Shamsi) dates and adds a Jalali date/time range picker without modifying Zabbix core files.",
+	"actions": {
+		"jalali.settings.edit": {
+			"class": "SettingsEdit",
+			"view": "jalali.settings.edit"
+		},
+		"jalali.settings.update": {
+			"class": "SettingsUpdate",
+			"view": "jalali.settings.edit"
+		},
+		"jalali.config.get": {
+			"class": "ConfigGet",
+			"layout": "layout.json"
+		}
+	},
+	"assets": {
+		"css": [
+			"jalali-dates.css"
+		],
+		"js": [
+			"jalali-calendar.js",
+			"jalali-picker.js",
+			"jalali-dom-rewriter.js",
+			"jalali-bootstrap.js"
+		]
+	}
+}

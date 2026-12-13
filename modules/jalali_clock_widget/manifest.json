@@ -1,0 +1,31 @@
+{
+	"manifest_version": 2.0,
+	"id": "jalali_clock",
+	"type": "widget",
+	"name": "Jalali Date & Clock",
+	"namespace": "JalaliClockWidget",
+	"version": "1.0.0",
+	"author": "ZabbixJalali",
+	"description": "Dashboard widget displaying today's Persian (Jalali/Shamsi) date, weekday, and live clock with RTL styling.",
+	"actions": {
+		"widget.jalali_clock.view": {
+			"class": "WidgetView"
+		}
+	},
+	"widget": {
+		"js_class": "WidgetJalaliClock",
+		"size": {
+			"width": 8,
+			"height": 4
+		},
+		"refresh_rate": 0
+	},
+	"assets": {
+		"css": [
+			"widget.css"
+		],
+		"js": [
+			"class.widget.js"
+		]
+	}
+}
