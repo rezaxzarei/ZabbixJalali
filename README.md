@@ -40,7 +40,7 @@ See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for full details.
 ## Quick Installation (Zabbix 7.0 LTS / 8.0 LTS)
 
 ```bash
-git clone https://github.com/<your-username>/ZabbixJalali.git
+git clone https://github.com/rezaxzarei/ZabbixJalali.git
 cd ZabbixJalali
 
 # Copy both modules into your Zabbix frontend modules directory
