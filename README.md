@@ -1,6 +1,6 @@
 # ZabbixJalali
 
-Standalone Persian (**Jalali / Shamsi**) date module and dashboard widget for **Zabbix 7.0 LTS** and **Zabbix 8.0 LTS** (`manifest_version: 2.0`).
+Standalone Persian (**Jalali / Shamsi**) date module and dashboard widget for **Zabbix 7.0 LTS** and **Zabbix 8.0 LTS**.
 
 - **Zero core modifications** — no patches to Zabbix PHP/JS core files, database schema, or stored Unix timestamps.
 - **Display-only conversion** — all Zabbix queries, filters, and API calls stay in standard Gregorian / Unix time.
@@ -10,8 +10,6 @@ Standalone Persian (**Jalali / Shamsi**) date module and dashboard widget for **
 ---
 
 ## Included Modules
-
-Because Zabbix `manifest_version: 2.0` allows one `"type"` per directory (`"module"` or `"widget"`), this repository ships two sibling modules under `modules/`:
 
 | Module Directory | Type | What It Provides |
 |---|---|---|
@@ -59,9 +57,6 @@ For RHEL/Rocky/AlmaLinux (`apache`/`nginx` ownership), Docker/container mounts, 
 ---
 
 ## Automated Tests
-
-Zero-dependency tests validate leap-year boundaries (`1399/12/30 = 2021-03-20`, `1403/01/01 = 2024-03-20`, `1403/12/30 = 2025-03-20`, `1404/01/01 = 2025-03-21`), `Asia/Tehran` midnight boundaries, and historical pre-2022 `Asia/Tehran` DST transitions:
-
 ```bash
 # PHP tests (PHP 8.1+, ext-intl recommended)
 php tests/php/JalaliConverterTest.php
