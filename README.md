@@ -1,5 +1,13 @@
 # ZabbixJalali
 
+<p>
+  <a href="https://www.linkedin.com/in/rezaxzarei">
+    <img src="https://img.shields.io/badge/LinkedIn-rezaxzarei-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  <a href="https://t.me/rezaxzarei">
+    <img src="https://img.shields.io/badge/Telegram-%40rezaxzarei-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram" />
+  </a>
+</p>
 Standalone Persian (**Jalali / Shamsi**) date module and dashboard widget for **Zabbix 7.0 LTS** and **Zabbix 8.0 LTS**.
 
 - **Zero core modifications** — no patches to Zabbix PHP/JS core files, database schema, or stored Unix timestamps.
