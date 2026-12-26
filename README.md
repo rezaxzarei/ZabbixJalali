@@ -128,8 +128,6 @@ Verified edge cases include `1399/12/30 = 2021-03-20`, `1403/01/01 = 2024-03-20`
 **Reza Zarei**
 
 [![GitHub](https://img.shields.io/badge/GitHub-rezaxzarei-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rezaxzarei)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-rezaxzarei-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rezaxzarei)
-[![Telegram](https://img.shields.io/badge/Telegram-%40rezaxzarei-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/rezaxzarei)
 
 ---
 
