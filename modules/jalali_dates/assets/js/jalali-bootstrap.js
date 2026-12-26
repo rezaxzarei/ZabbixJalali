@@ -1,8 +1,16 @@
 (function () {
 	'use strict';
 
-	const CACHE_KEY = 'zabbix_jalali_config_v1';
-	const CACHE_TTL_MS = 60 * 1000;
+	const LEGACY_CACHE_KEY = 'zabbix_jalali_config_v1';
+
+	function clearLegacyCache() {
+		try {
+			window.sessionStorage.removeItem(LEGACY_CACHE_KEY);
+		}
+		catch (_err) {
+			// Ignore storage errors in restricted contexts.
+		}
+	}
 
 	function isExcludedPage() {
 		if (!document.body) {
@@ -18,49 +26,12 @@
 		return false;
 	}
 
-	function readCachedConfig() {
-		try {
-			if (window.location.search.indexOf('jalali_saved=1') !== -1) {
-				window.sessionStorage.removeItem(CACHE_KEY);
-				return null;
-			}
-			const raw = window.sessionStorage.getItem(CACHE_KEY);
-			if (!raw) {
-				return null;
-			}
-			const parsed = JSON.parse(raw);
-			if (!parsed || typeof parsed.ts !== 'number' || (Date.now() - parsed.ts) > CACHE_TTL_MS) {
-				return null;
-			}
-			return parsed.config || null;
-		}
-		catch (_err) {
-			return null;
-		}
-	}
-
-	function writeCachedConfig(config) {
-		try {
-			window.sessionStorage.setItem(CACHE_KEY, JSON.stringify({
-				ts: Date.now(),
-				config
-			}));
-		}
-		catch (_err) {
-			// Ignore storage quota / private mode errors.
-		}
-	}
-
 	async function loadConfig() {
-		const cached = readCachedConfig();
-		if (cached) {
-			return cached;
-		}
-
 		try {
 			const resp = await fetch('zabbix.php?action=jalali.config.get', {
 				method: 'GET',
 				credentials: 'same-origin',
+				cache: 'no-store',
 				headers: { 'Accept': 'application/json' }
 			});
 			if (!resp.ok) {
@@ -70,7 +41,6 @@
 			if (!data || typeof data.enabled !== 'boolean') {
 				return null;
 			}
-			writeCachedConfig(data);
 			return data;
 		}
 		catch (_err) {
@@ -79,6 +49,8 @@
 	}
 
 	async function init() {
+		clearLegacyCache();
+
 		if (isExcludedPage()) {
 			return;
 		}

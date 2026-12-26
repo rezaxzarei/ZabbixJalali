@@ -69,6 +69,9 @@ final class JalaliClockHelper {
 		$candidates[] = self::DEFAULT_TIMEZONE;
 
 		foreach ($candidates as $tzName) {
+			if (strlen($tzName) > 64 || preg_match('/^[A-Za-z0-9_\/+\-]+$/', $tzName) !== 1) {
+				continue;
+			}
 			try {
 				return new DateTimeZone($tzName);
 			}

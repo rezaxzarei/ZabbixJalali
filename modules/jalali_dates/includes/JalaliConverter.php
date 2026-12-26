@@ -179,8 +179,12 @@ final class JalaliConverter {
 	 */
 	public static function resolveTimezone(?string $timezone): DateTimeZone {
 		$tzName = ($timezone !== null && $timezone !== '' && $timezone !== 'default' && $timezone !== 'system')
-			? $timezone
+			? trim($timezone)
 			: self::DEFAULT_TIMEZONE;
+
+		if (strlen($tzName) > 64 || preg_match('/^[A-Za-z0-9_\/+\-]+$/', $tzName) !== 1) {
+			return new DateTimeZone(self::DEFAULT_TIMEZONE);
+		}
 
 		try {
 			return new DateTimeZone($tzName);

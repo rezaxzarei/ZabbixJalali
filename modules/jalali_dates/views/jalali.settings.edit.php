@@ -123,13 +123,7 @@ $form = (new CForm('post', $actionUrl))
 			)
 	);
 
-// Clear client-side sessionStorage config cache right after a save redirect.
-$inlineScript = new CScriptTag(
-	'try { if (window.location.search.indexOf("jalali_saved=1") !== -1) { window.sessionStorage.removeItem("zabbix_jalali_config_v1"); } } catch (e) {}'
-);
-
 (new CHtmlPage())
 	->setTitle('تنظیمات تقویم شمسی (Jalali)')
 	->addItem($form)
-	->addItem($inlineScript)
 	->show();

@@ -19,6 +19,9 @@
 		'.svg-graph-hintbox'
 	];
 
+	const MAX_NODES_PER_PASS = 2500;
+	const MAX_PENDING_MUTATIONS = 250;
+
 	const SKIP_TAGS = new Set([
 		'INPUT',
 		'TEXTAREA',
@@ -180,7 +183,7 @@
 
 		const textNodes = [];
 		let current;
-		while ((current = walker.nextNode())) {
+		while ((current = walker.nextNode()) && textNodes.length < MAX_NODES_PER_PASS) {
 			textNodes.push(current);
 		}
 
@@ -257,6 +260,9 @@
 
 		const observer = new MutationObserver((mutations) => {
 			for (const m of mutations) {
+				if (pending.size >= MAX_PENDING_MUTATIONS) {
+					break;
+				}
 				if (m.type === 'childList') {
 					for (const added of m.addedNodes) {
 						if (added.nodeType === 1) {

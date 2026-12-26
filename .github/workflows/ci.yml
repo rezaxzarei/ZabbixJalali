@@ -5,15 +5,21 @@ on:
     branches: [main, master]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   php-tests:
     name: PHP ${{ matrix.php }} (ext-intl)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       matrix:
         php: ['8.1', '8.2', '8.3']
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
@@ -26,11 +32,14 @@ jobs:
   js-tests:
     name: Node.js ${{ matrix.node }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       matrix:
         node: ['20', '22']
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}

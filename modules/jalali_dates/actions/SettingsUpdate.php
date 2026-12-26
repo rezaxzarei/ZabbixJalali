@@ -20,6 +20,11 @@ use Modules\JalaliDates\Includes\JalaliSettings;
 class SettingsUpdate extends CController {
 
 	protected function checkInput(): bool {
+		if (strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? '')) !== 'POST') {
+			$this->setResponse(new CControllerResponseFatal());
+			return false;
+		}
+
 		$fields = [
 			'enabled'     => 'in 0,1',
 			'date_format' => 'in ' . implode(',', JalaliSettings::ALLOWED_FORMATS),
@@ -56,7 +61,6 @@ class SettingsUpdate extends CController {
 
 		$redirect = (new CUrl('zabbix.php'))
 			->setArgument('action', 'jalali.settings.edit')
-			->setArgument('jalali_saved', '1')
 			->getUrl();
 
 		$this->setResponse(new CControllerResponseRedirect($redirect));

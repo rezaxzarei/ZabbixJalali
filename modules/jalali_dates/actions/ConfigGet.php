@@ -40,8 +40,16 @@ class ConfigGet extends CController {
 			'server_time' => time()
 		];
 
+		if (!headers_sent()) {
+			header('Cache-Control: no-store, private');
+			header('X-Content-Type-Options: nosniff');
+		}
+
 		$this->setResponse(new CControllerResponseData([
-			'main_block' => json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)
+			'main_block' => json_encode(
+				$payload,
+				JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR
+			)
 		]));
 	}
 }

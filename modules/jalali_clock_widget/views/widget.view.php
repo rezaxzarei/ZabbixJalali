@@ -16,7 +16,13 @@ $card = (new CTag('div', true))
 	->addClass('jalali-widget')
 	->setAttribute('dir', 'rtl')
 	->setAttribute('lang', 'fa')
-	->setAttribute('data-jalali-widget-config', json_encode($config, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
+	->setAttribute(
+		'data-jalali-widget-config',
+		json_encode(
+			$config,
+			JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR
+		)
+	);
 
 if ($config['show_weekday']) {
 	$card->addItem(
