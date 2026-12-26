@@ -11,9 +11,6 @@
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero-009688?style=flat)](#overview)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=flat)](LICENSE)
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-rezaxzarei-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rezaxzarei)
-[![Telegram](https://img.shields.io/badge/Telegram-%40rezaxzarei-26A5E4?style=flat&logo=telegram&logoColor=white)](https://t.me/rezaxzarei)
-
 [Overview](#overview) • [Included Modules](#included-modules) • [Feasibility Matrix](#feasibility-matrix) • [Installation](#installation) • [Testing](#testing) • [Author](#author)
 
 </div>
@@ -110,29 +107,12 @@ Full installation & troubleshooting guide: [docs/INSTALL.md](docs/INSTALL.md)
 
 ---
 
-## Testing
-
-Zero-dependency test suites run automatically in GitHub Actions across **PHP 8.1 / 8.2 / 8.3 (`ext-intl`)** and **Node.js 20 / 22**:
-
-```bash
-# PHP conversion & historical DST tests
-php tests/php/JalaliConverterTest.php
-
-# JavaScript calendar, range picker & DOM rewriter tests
-node --test tests/js/jalali-calendar.test.mjs tests/js/jalali-picker.test.mjs tests/js/jalali-dom-rewriter.test.mjs
-```
-
-Verified edge cases include `1399/12/30 = 2021-03-20`, `1403/01/01 = 2024-03-20`, `1403/12/30 = 2025-03-20`, `1404/01/01 = 2025-03-21`, `Asia/Tehran` midnight boundaries, and pre-2022 historical Iran DST transitions.
-
----
 
 ## Author
 
 **Reza Zarei**
 
 [![GitHub](https://img.shields.io/badge/GitHub-rezaxzarei-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rezaxzarei)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-rezaxzarei-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rezaxzarei)
-[![Telegram](https://img.shields.io/badge/Telegram-%40rezaxzarei-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/rezaxzarei)
 
 ---
 
