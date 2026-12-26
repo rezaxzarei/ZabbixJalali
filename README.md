@@ -11,9 +11,6 @@
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero-009688?style=flat)](#overview)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=flat)](LICENSE)
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-rezaxzarei-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rezaxzarei)
-[![Telegram](https://img.shields.io/badge/Telegram-%40rezaxzarei-26A5E4?style=flat&logo=telegram&logoColor=white)](https://t.me/rezaxzarei)
-
 [Overview](#overview) • [Included Modules](#included-modules) • [Feasibility Matrix](#feasibility-matrix) • [Installation](#installation) • [Testing](#testing) • [Author](#author)
 
 </div>
